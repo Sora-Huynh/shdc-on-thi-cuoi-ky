@@ -1,0 +1,90 @@
+SL = "/home/claude/ck/sl/dh-%02d.png"
+CH = dict(num="21", name="CHƯƠNG 12<br/>CHẤT ĐIỀU HÒA SINH TRƯỞNG THỰC VẬT", short="Ch.12 Chất điều hòa sinh trưởng TV", slides="16 slide trong video bài giảng",
+ phan="PHẦN THỰC VẬT", intro="", end="",
+ map=[["Mở đầu", "1–2", "Định nghĩa, 4 đặc điểm, 5 nhóm chất"],
+      ["1. Auxin", "3–5", "IAA; IBA, NAA, 2,4-D; 6 vai trò; trái dâu tây không hột"],
+      ["2. Gibberellin", "6–10", "~125 loại, sườn gibbane, GA₁, GA₂…; cải bắp cao vọt; nho không hột"],
+      ["3. Cytokinin", "11–13", "zeatin; tỉ lệ auxin/cytokinin trong nuôi cấy mô; chống lão suy"],
+      ["4. Acid abscisic", "14–15", "rụng trái bông vải; chống stress; hưu miên, lão suy, vùng rụng"],
+      ["5. Ethylene", "16", "dạng khí; chín trái; kích thích rụng"]])
+
+def S(h, n, w, cap, bullets, **kw):
+    d = dict(h=h, img=SL % n, w=w, cap=cap, bullets=bullets, steps=[]); d.update(kw); return d
+
+PARTS = [
+ dict(part="MỞ ĐẦU", title="Khái niệm chất điều hòa sinh trưởng", slides="slide 1–2", sections=[
+  S("Chất điều hòa sinh trưởng thực vật là gì? (slide 2)", 2, 0.48, "định nghĩa và 5 nhóm chất",
+    ["Hợp chất HỮU CƠ (tự nhiên hoặc tổng hợp)", "Tác động ở NỒNG ĐỘ RẤT THẤP", "Tạo ra ở một nơi – tác dụng ở nơi khác", "Hiệu ứng khác nhau trên mô đích khác nhau", "5 nhóm: auxin, gibberellin, cytokinin, ABA, ethylene"])]),
+ dict(part="1", title="Auxin", slides="slide 3–5", sections=[
+  S("Auxin – khái niệm (slide 3)", 3, 0.42, "công thức IAA (indole-3-acetic acid)",
+    ["Kéo dài, phân chia, phân hóa tế bào", "Tự nhiên: IAA", "Tổng hợp: IBA, NAA, 2,4-D"]),
+  S("Vai trò của auxin (slide 4)", 4, 0.48, "6 vai trò a–f",
+    ["Nồng độ thấp → tăng kích thước TB; cao → phân chia TB", "Ưu tính ngọn (cản chồi bên)", "Tạo rễ bất định (giâm, chiết)", "Cản rụng hoa, trái non", "Phát triển trái → trái không hột", "Kích thích tạo HOA CÁI"]),
+  S("Auxin và sự phát triển trái (slide 5)", 5, 0.45, "dâu tây: bình thường – bỏ hột – bỏ hột + auxin",
+    ["Bỏ hột → trái không lớn", "Bỏ hột + auxin → trái lớn bình thường", "Auxin do hột (phôi) tiết ra"],
+    check=[("Auxin tự nhiên phổ biến nhất?", "IAA."), ("Hiện tượng ưu tính ngọn do hormone nào?", "Auxin (cản chồi bên)."),
+           ("Auxin kích thích tạo hoa gì?", "Hoa cái."), ("Vì sao dâu tây bỏ hột không lớn?", "Mất nguồn auxin do hột (phôi) tiết ra.")])]),
+ dict(part="2", title="Gibberellin", slides="slide 6–10", sections=[
+  S("Gibberellin – khái niệm (slide 6)", 6, 0.42, "khoảng 125 loại, sườn gibbane, ký hiệu GA₁, GA₂…",
+    ["~125 loại", "Chung sườn GIBBANE", "Có ở thực vật và một số VSV (nấm)", "Ký hiệu GA₁, GA₂, …"]),
+  S("Vai trò của gibberellin (slide 7–8)", 8, 0.45, "vai trò của gibberellin",
+    ["Kéo dài thân (sinh mô lóng)", "Phá ngủ nụ và hột", "Cảm ứng phôi tạo enzyme thủy giải chất dự trữ", "Kích thích đậu trái", "Kích thích tạo HOA ĐỰC"],
+    extra_img=(SL % 7, 0.33, "Slide 7 – ảnh hưởng của gibberellin lên sự tăng trưởng cây cải bắp")),
+  S("Ứng dụng của gibberellin (slide 9–10)", 9, 0.42, "3 ứng dụng của gibberellin",
+    ["Tăng chiều cao cây", "Kích thích nảy mầm hột", "Chùm nho lớn, không hột"],
+    extra_img=(SL % 10, 0.42, "Slide 10 – nho không hột: không xử lý (trái) và xử lý GA (phải)"),
+    check=[("Gibberellin có sườn cấu tạo chung gì?", "Sườn gibbane."), ("GA kích thích tạo hoa gì?", "Hoa đực (auxin: hoa cái)."),
+           ("Vai trò GA trong hột nảy mầm?", "Cảm ứng phôi tiết enzyme thủy giải chất dự trữ."), ("Ứng dụng GA trên nho?", "Chùm nho lớn, trái to, không hột.")])]),
+ dict(part="3", title="Cytokinin", slides="slide 11–13", sections=[
+  S("Cytokinin – khái niệm (slide 11)", 11, 0.42, "công thức zeatin",
+    ["Nhóm chất kích thích PHÂN CHIA TẾ BÀO", "Cytokinin đầu tiên từ thực vật bậc cao: ZEATIN"]),
+  S("Vai trò của cytokinin (slide 12–13)", 12, 0.45, "tỉ lệ auxin/cytokinin trong nuôi cấy mô",
+    ["Auxin/CK > 1 → RỄ; < 1 → CHỒI; = 1 → MÔ SẸO", "Kích thích phân chia TB", "Cản tăng trưởng chiều dài, kích thích đường kính", "Tiền lạp → diệp lạp", "Phá hưu miên chồi, hột", "Làm CHẬM lão suy lá"],
+    extra_img=(SL % 13, 0.42, "Slide 13 – các vai trò khác của cytokinin"),
+    check=[("Auxin/cytokinin > 1 thì tạo gì?", "Rễ."), ("Auxin/cytokinin < 1 thì tạo gì?", "Chồi."), ("Tỉ lệ = 1?", "Mô sẹo."),
+           ("Hormone nào làm chậm lão suy lá?", "Cytokinin.")])]),
+ dict(part="4", title="Acid abscisic (ABA)", slides="slide 14–15", sections=[
+  S("Acid abscisic – khái niệm (slide 14)", 14, 0.42, "công thức ABA",
+    ["Khám phá qua vai trò kích thích RỤNG TRÁI BÔNG VẢI", "Nhiều ở trái, hột, nụ, củ, lá lão suy"]),
+  S("Vai trò của acid abscisic (slide 15)", 15, 0.45, "vai trò của ABA",
+    ["Chống STRESS nhiệt, STRESS nước", "Kìm hãm sinh trưởng phôi, nảy mầm hột", "Gợi và duy trì HƯU MIÊN", "Thúc đẩy LÃO SUY", "Thúc đẩy thành lập VÙNG RỤNG"],
+    check=[("ABA được khám phá qua hiện tượng gì?", "Rụng trái bông vải."), ("Hormone 'stress' của thực vật?", "Acid abscisic (ABA)."),
+           ("ABA và GA tác động ngược nhau ở điểm nào?", "Nảy mầm/ngủ: GA phá ngủ, kích thích nảy mầm; ABA duy trì ngủ, kìm nảy mầm.")])]),
+ dict(part="5", title="Ethylene", slides="slide 16", sections=[
+  S("Ethylene (slide 16)", 16, 0.45, "đặc điểm và vai trò của ethylene",
+    ["DẠNG KHÍ (C₂H₄)", "Cây nguyên vẹn: sinh ở chót ngọn, khuếch tán xuống", "Ở trái: sinh từ lõi, khuếch tán ra → CHÍN TRÁI", "Vết thương, giá lạnh, khô hạn → tăng ethylene", "Kích thích sự RỤNG"],
+    check=[("Hormone thực vật duy nhất ở dạng khí?", "Ethylene."), ("Ethylene trong trái được sinh ra ở đâu?", "Phần lõi trung tâm, khuếch tán ra ngoài.")])]),
+]
+
+QS = [
+ ("Chất điều hòa sinh trưởng thực vật có đặc điểm", ["tác động ở nồng độ rất thấp", "chỉ là chất tổng hợp nhân tạo", "tác dụng tại đúng nơi được tạo ra", "có hiệu ứng giống nhau trên mọi mô"], "tạo ra ở một nơi, tác dụng ở nơi khác, hiệu ứng khác nhau tùy mô đích"),
+ ("Chất nào KHÔNG thuộc 5 nhóm chất điều hòa sinh trưởng trong bài", ["Insulin", "Auxin", "Cytokinin", "Ethylene"], "5 nhóm: auxin, gibberellin, cytokinin, acid abscisic, ethylene"),
+ ("Auxin tự nhiên là", ["IAA", "NAA", "2,4-D", "IBA"], "NAA, IBA, 2,4-D là auxin tổng hợp"),
+ ("Chất nào là auxin tổng hợp", ["2,4-D", "IAA", "Zeatin", "GA₃"], "auxin tổng hợp gồm IBA, NAA, 2,4-D"),
+ ("Ở nồng độ thấp, auxin", ["kích thích gia tăng kích thước tế bào", "kích thích phân chia tế bào", "gây rụng lá", "gây ngủ hột"], "nồng độ cao mới kích thích phân chia"),
+ ("Hiện tượng ưu tính ngọn là do auxin", ["cản tăng trưởng chồi bên", "kích thích chồi bên", "kích thích tạo rễ", "kích thích ra hoa đực"], "auxin từ ngọn ức chế chồi bên"),
+ ("Trong nhân giống vô tính (giâm, chiết), người ta dùng auxin để", ["kích thích tạo rễ bất định", "phá ngủ chồi", "tạo hoa đực", "làm chín trái"], "vai trò c của auxin"),
+ ("Xử lý auxin cho hoa và trái non nhằm", ["cản sự rụng", "kích thích sự rụng", "làm trái chín nhanh", "tạo hoa đực"], "vai trò d: cản sự rụng"),
+ ("Trái dâu tây bị loại bỏ hột nhưng được xử lý auxin thì", ["vẫn phát triển to bình thường", "teo nhỏ lại", "rụng ngay", "chín sớm và thối"], "auxin thay thế nguồn auxin do hột tiết ra"),
+ ("Trong trái, auxin kích thích mô trái phát triển được tiết ra từ", ["phôi non trong hột", "cuống trái", "lá già", "rễ"], "auxin từ phôi non kích thích mô quanh hột"),
+ ("Auxin kích thích sự tạo", ["hoa cái", "hoa đực", "lá già", "vùng rụng"], "gibberellin mới kích thích hoa đực"),
+ ("Gibberellin có khoảng", ["125 loại", "5 loại", "1 loại duy nhất", "25 loại"], "ký hiệu GA₁, GA₂…"),
+ ("Công thức cấu tạo các gibberellin có chung sườn", ["gibbane", "indole", "purine", "isoprene vòng thơm"], "auxin IAA có nhân indole, zeatin có nhân purine"),
+ ("Gibberellin có ở", ["thực vật và một số loài vi sinh vật", "chỉ động vật", "chỉ vi khuẩn", "chỉ thực vật bậc thấp"], "GA được phát hiện từ nấm gây bệnh lúa von"),
+ ("Cây cải bắp xử lý gibberellin cao vọt lên do GA", ["kích thích kéo dài thân (sinh mô lóng)", "kích thích phân chia rễ", "làm chậm lão suy", "kích thích tạo rễ bất định"], "slide 7"),
+ ("Trong hột nảy mầm, gibberellin", ["cảm ứng phôi sản xuất enzyme thủy giải chất dự trữ", "kìm hãm nảy mầm", "gây ngủ hột", "làm hột rụng"], "enzyme phân giải tinh bột cung cấp năng lượng cho mầm"),
+ ("Gibberellin kích thích sự tạo", ["hoa đực", "hoa cái", "mô sẹo", "vùng rụng"], "ngược với auxin"),
+ ("Ứng dụng của gibberellin trên nho là", ["tạo chùm nho lớn, không hột", "làm nho chín nhanh", "làm nho rụng sớm", "tạo nhiều hột hơn"], "slide 9–10"),
+ ("Cytokinin là nhóm chất kích thích", ["sự phân chia tế bào", "sự rụng lá", "sự chín trái", "sự ngủ của hột"], "cyto = tế bào, kinin = phân chia"),
+ ("Cytokinin đầu tiên được trích từ thực vật bậc cao là", ["zeatin", "IAA", "GA₁", "ABA"], "slide 11"),
+ ("Trong nuôi cấy mô, tỉ lệ auxin/cytokinin > 1 sẽ", ["phát sinh rễ", "phát sinh chồi", "tạo mô sẹo", "tạo hoa"], "auxin nhiều → rễ"),
+ ("Trong nuôi cấy mô, tỉ lệ auxin/cytokinin < 1 sẽ", ["phát sinh chồi", "phát sinh rễ", "tạo mô sẹo", "làm mô chết"], "cytokinin nhiều → chồi"),
+ ("Tỉ lệ auxin/cytokinin = 1 trong nuôi cấy mô tạo ra", ["mô sẹo", "rễ", "chồi", "hoa"], "cân bằng → mô sẹo (callus)"),
+ ("Cytokinin KHÔNG có vai trò nào sau đây", ["thúc đẩy sự lão suy của lá", "kích thích tăng trưởng theo đường kính", "biến tiền lạp thành diệp lạp", "phá hưu miên của chồi"], "cytokinin làm CHẬM lão suy; ABA mới thúc đẩy lão suy"),
+ ("Acid abscisic được khám phá qua vai trò", ["kích thích sự rụng trái bông vải", "kích thích nảy mầm", "làm chín trái", "kéo dài thân"], "slide 14"),
+ ("Acid abscisic có hàm lượng cao ở", ["trái, hột, nụ, củ và lá lão suy", "chóp rễ đang sinh trưởng", "mô phân sinh ngọn non", "lá non"], "nơi đang ngủ hoặc già"),
+ ("Acid abscisic giúp thực vật", ["chống lại stress nhiệt và stress nước", "tăng chiều cao nhanh", "tạo trái không hột", "phá trạng thái ngủ"], "ABA là hormone stress"),
+ ("Hormone gợi và duy trì sự hưu miên (ngủ) là", ["acid abscisic", "gibberellin", "cytokinin", "auxin"], "GA và cytokinin phá hưu miên"),
+ ("Ethylene là chất điều hòa sinh trưởng ở dạng", ["khí", "lỏng", "rắn", "tinh thể muối"], "slide 16"),
+ ("Trong trái, ethylene được sinh ra từ", ["phần lõi trung tâm rồi khuếch tán ra ngoài làm chín mô trái", "vỏ trái rồi khuếch tán vào trong", "cuống trái", "lá xung quanh trái"], "slide 16"),
+]
